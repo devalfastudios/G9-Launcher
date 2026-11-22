@@ -962,7 +962,7 @@
             Увага: нестабільна BETA-версія
         </h3>
 <div class="modal-content-box">
-<p><span class="beta-tag" style="margin-bottom:0;">BETA <span class="ver-clear">0.4</span></span> <span class="version-num" style="margin-left:8px;">PyQt6</span> <span class="cs-tag" style="background:#e57373;color:#3d0f0f;margin-left:8px;">НЕСТАБІЛЬНА</span></p>
+<p><span class="beta-tag" style="margin-bottom:0;">BETA <span class="ver-clear">0.5</span></span> <span class="version-num" style="margin-left:8px;">PyQt6</span> <span class="cs-tag" style="background:#e57373;color:#3d0f0f;margin-left:8px;">НЕСТАБІЛЬНА</span></p>
 <p>Це тестова збірка нового покоління <span style="color:var(--g-blue)">G</span><span style="color:var(--n-yellow)">9</span> Launcher. Вона ще перебуває в розробці, тому перед завантаженням зверни увагу на ризики:</p>
 <ul class="beta-warn-list">
 <li>Лаунчер може працювати нестабільно, зависати або вилітати.</li>
@@ -977,9 +977,9 @@
 <input id="betaAgree" onchange="toggleOsBtn('beta')" type="checkbox"/>
 <label for="betaAgree">Я розумію, що BETA-версія нестабільна, і погоджуюсь завантажувати та використовувати її на власний ризик</label>
 </div>
-<a class="modal-dl-btn beta-variant" href="https://github.com/devalfastudios/G9-Launcher-Minecraft/releases/download/Beta_0.4/G9LauncherBETA.exe" id="betaDlBtn" target="_blank" rel="noopener">
+<a class="modal-dl-btn beta-variant" href="https://github.com/devalfastudios/G9-Launcher-Minecraft/releases/download/Beta_0.5/G9LauncherBETA.exe" id="betaDlBtn" target="_blank" rel="noopener">
 <svg class="icon" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24" width="17"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>
-            Завантажити BETA 0.4
+            Завантажити BETA 0.5
         </a>
 </div>
 </div>
@@ -1039,11 +1039,11 @@
 <div class="beta-callout-box">
 <div class="beta-callout-left">
 <span class="beta-tag">АКТУАЛЬНА БЕТА</span>
-<h3 class="beta-title"><span style="color:var(--g-blue)">G</span><span style="color:var(--n-yellow)">9</span> Launcher: BETA <span class="ver-clear">0.4</span></h3>
+<h3 class="beta-title"><span style="color:var(--g-blue)">G</span><span style="color:var(--n-yellow)">9</span> Launcher: BETA <span class="ver-clear">0.5</span></h3>
 <p class="beta-desc">Нове покоління лаунчера на PyQt6. Збірка експериментальна й може працювати нестабільно — перед завантаженням уважно ознайомся з ризиками.</p>
 <span class="version-badge" style="margin-top:.8rem;">
 <span class="version-dot"></span>
-<span class="version-num">Beta 0.4 · PyQt6</span>
+<span class="version-num">Beta 0.5 · PyQt6</span>
 </span>
 </div>
 <a class="beta-dl-btn" href="#" onclick="openBetaModal();return false;">
@@ -1486,17 +1486,24 @@
 <h2 class="section-title" style="text-align:left;margin-bottom:.5rem;">Новини</h2>
 <p style="color:var(--text-muted);margin-bottom:2rem;font-size:.95rem;">Останні оновлення, релізи та новини від команди <span style="color:var(--g-blue)">G</span><span style="color:var(--n-yellow)">9</span> Studios.</p>
 <div class="news-list">
+<div id="liveNews" style="display:contents"></div>
 <div class="news-card">
 <div class="news-card-top"><h3><span style="color:var(--g-blue)">G</span><span style="color:var(--n-yellow)">9</span> Launcher v1.11</h3><span class="news-date">04.10.2026</span></div>
 <span class="news-badge">Актуальна версія</span>
 <p>Нові снапшоти від 26.4 додано, нові функції та виправлення у збірках, оптимізація та виправлення багів з роботи з версіями, можливість змінювати колір ніків. REWORK G9 Mods.</p>
 </div>
 <div class="news-card">
-<div class="news-card-top"><h3><span style="color:var(--g-blue)">G</span><span style="color:var(--n-yellow)">9</span> Launcher BETA 0.4</h3><span class="news-date">01.11.2026</span></div>
+<div class="news-card-top"><h3><span style="color:var(--g-blue)">G</span><span style="color:var(--n-yellow)">9</span> Launcher BETA 0.5</h3><span class="news-date">22.11.2026</span></div>
 <span class="news-badge news-badge-beta">Актуальна бета</span>
+<p>Вийшла BETA 0.5! Додано G9 Visuals — візуальні ефекти з невеликою кількістю фішок. З'явилась можливість створити власну тему за допомогою нового редактора G9 Theme Studio. Додано нові снапшоти гри, робочі новини та багато іншого. Про помилки, які знайдете, повідомляйте в нашому Telegram.</p>
+<div class="news-warn"><b>Увага:</b> бета-версія все ще нестабільна — можливі помилки, вильоти та відсутність частини функцій. Для повсякденної гри рекомендуємо стабільну версію v1.11.</div>
+<button class="news-btn" onclick="openBetaModal()"><svg class="icon" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24" width="16"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg> Завантажити BETA 0.5</button>
+</div>
+<div class="news-card">
+<div class="news-card-top"><h3><span style="color:var(--g-blue)">G</span><span style="color:var(--n-yellow)">9</span> Launcher BETA 0.4</h3><span class="news-date">01.11.2026</span></div>
+<span class="news-badge news-badge-beta">Минула бета</span>
 <p>Вийшла BETA 0.4! На бічній панелі з'явилась кнопка теми, через яку можна обирати стиль інтерфейсу. Додано нові стилі у дусі Windows XP, Windows 98 та Windows 7. Тепер можна увімкнути власний курсор як у лаунчері, так і в самій грі. У головному меню можна поставити свою фонову музику та додати ефект фону — наприклад, листопад, сніг та інші. Також можна змінити фон за скіном у головному меню лаунчера на власний або на один із вбудованих. Також додано нові снапшоти гри — Snapshot 5 та Snapshot 6. Про помилки, які знайдете, повідомляйте в нашому Telegram.</p>
 <div class="news-warn"><b>Увага:</b> бета-версія все ще нестабільна — можливі помилки, вильоти та відсутність частини функцій. Для повсякденної гри рекомендуємо стабільну версію v1.11.</div>
-<button class="news-btn" onclick="openBetaModal()"><svg class="icon" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24" width="16"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg> Завантажити BETA 0.4</button>
 </div>
 <div class="news-card">
 <div class="news-card-top"><h3><span style="color:var(--g-blue)">G</span><span style="color:var(--n-yellow)">9</span> Launcher BETA 0.3</h3><span class="news-date">25.10.2026</span></div>
@@ -1699,6 +1706,7 @@
     function showNews() {
         hideAddons(true);
         document.getElementById('news-page').classList.add('active');
+        loadLiveNews();
         document.querySelector('main').style.display = 'none';
         document.querySelector('footer').style.display = 'none';
         window.scrollTo({top:0, behavior:'smooth'});
@@ -2176,6 +2184,67 @@
         requestAnimationFrame(() => el.classList.add('show'));
         setTimeout(() => { el.classList.remove('show'); setTimeout(() => el.remove(), 220); }, 2400);
     }
+
+    // 7b. Live news from the admin panel (Firebase Realtime Database).
+    // Static news cards in the HTML stay untouched; admin news are shown above them.
+    var G9_NEWS_URL = 'https://g9-launcher-f5844-default-rtdb.europe-west1.firebasedatabase.app/news.json';
+    var G9_NEWS_CACHE = 'g9_live_news_v1';
+    function g9ParseDate(s) {
+        var m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(s || '');
+        return m ? new Date(+m[3], +m[2] - 1, +m[1]).getTime() : 0;
+    }
+    function g9SafeUrl(u) {
+        try { var x = new URL(u); return (x.protocol === 'https:' || x.protocol === 'http:') ? x.href : ''; } catch (e) { return ''; }
+    }
+    function renderLiveNews(data) {
+        var host = document.getElementById('liveNews');
+        if (!host) return;
+        host.textContent = '';
+        if (!data || typeof data !== 'object') return;
+        Object.keys(data).filter(function (id) { return data[id] && data[id].title; })
+            .sort(function (a, b) { return (g9ParseDate(data[b].date) - g9ParseDate(data[a].date)) || (Number(b) - Number(a)); })
+            .forEach(function (id) {
+                var n = data[id];
+                var card = document.createElement('div');
+                card.className = 'news-card glow-surface';
+                var top = document.createElement('div'); top.className = 'news-card-top';
+                var h = document.createElement('h3'); h.textContent = String(n.title);
+                var d = document.createElement('span'); d.className = 'news-date'; d.textContent = n.date || '';
+                top.append(h, d);
+                card.appendChild(top);
+                var badge = document.createElement('span'); badge.className = 'news-badge'; badge.textContent = n.category || 'Новина';
+                card.appendChild(badge);
+                [n.summary, n.body].forEach(function (t, i) {
+                    if (!t) return;
+                    var p = document.createElement('p'); p.textContent = String(t);
+                    p.style.whiteSpace = 'pre-line';
+                    if (i === 0 && n.body) { p.style.color = 'var(--text)'; p.style.fontWeight = '500'; p.style.marginBottom = '.4rem'; }
+                    card.appendChild(p);
+                });
+                var link = g9SafeUrl(n.url);
+                if (link) {
+                    var a = document.createElement('a'); a.className = 'news-btn'; a.href = link;
+                    a.target = '_blank'; a.rel = 'noopener'; a.style.textDecoration = 'none';
+                    a.textContent = 'Детальніше';
+                    card.appendChild(a);
+                }
+                host.appendChild(card);
+            });
+    }
+    function loadLiveNews() {
+        fetch(G9_NEWS_URL, { cache: 'no-store' })
+            .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+            .then(function (data) {
+                renderLiveNews(data);
+                try { localStorage.setItem(G9_NEWS_CACHE, JSON.stringify(data || {})); } catch (e) {}
+            })
+            .catch(function () { /* offline or rules block read — keep cached/static news */ });
+    }
+    try { renderLiveNews(JSON.parse(localStorage.getItem(G9_NEWS_CACHE) || 'null')); } catch (e) {}
+    loadLiveNews();
+    setInterval(function () {
+        if (document.getElementById('news-page').classList.contains('active')) loadLiveNews();
+    }, 60000);
 
     // 8. FAB — scroll back to top
     (function () {
