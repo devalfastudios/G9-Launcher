@@ -264,37 +264,14 @@
         }
         .version-num { font-family:'JetBrains Mono','Courier New',monospace; font-weight:700; color:var(--primary-light); }
 
-        /* BETA CALLOUT */
-        .beta-callout { padding:0 5% 5rem; max-width:1200px; margin:0 auto; }
-        .beta-callout-box {
-            display:flex; align-items:center; justify-content:space-between; gap:2rem; flex-wrap:wrap;
-            background:linear-gradient(120deg, rgba(76,175,80,.1), rgba(240,185,11,.06));
-            border:1px solid var(--border-strong); border-radius:var(--radius);
-            padding:2rem 2.2rem; box-shadow:var(--shadow);
-        }
+        /* BETA TAG */
         .beta-tag {
             display:inline-block; font-family:'Minecraft Ten','Pixelify Sans','Silkscreen',monospace;
             font-size:.75rem; font-weight:700; letter-spacing:1px;
             background:var(--n-yellow); color:#402d00; padding:3px 11px;
             border-radius:6px; margin-bottom:.7rem;
         }
-        .beta-title { font-size:1.25rem; margin-bottom:.5rem; }
         .ver-clear { font-family:'Outfit',sans-serif; font-weight:800; letter-spacing:0; }
-        .beta-desc { color:var(--text-muted); font-size:.92rem; max-width:480px; }
-        .beta-dl-btn {
-            display:inline-flex; align-items:center; gap:9px; flex-shrink:0;
-            background:var(--primary); color:#0c1712; padding:13px 24px;
-            border-radius:8px; font-weight:700; font-size:.92rem; text-decoration:none;
-            transition:all .3s var(--ease-standard); box-shadow:0 6px 20px rgba(76,175,80,.28);
-        }
-        .beta-dl-btn:hover { background:var(--primary-light); transform:translateY(-2px); box-shadow:var(--elevation-glow); }
-        .beta-dl-btn:active { transform:translateY(0) scale(.97); transition-duration:.12s; }
-        .beta-dl-btn-soon {
-            background:transparent; color:var(--text-dim); border:2px dashed var(--border);
-            box-shadow:none; cursor:not-allowed; pointer-events:none;
-        }
-        .beta-dl-btn-soon:hover { transform:none; }
-        @media(max-width:640px) { .beta-callout-box { flex-direction:column; text-align:center; } .beta-desc { margin:0 auto; } }
 
         /* HERO */
         .hero { min-height:92vh; display:flex; align-items:center; padding:110px 5% 40px; animation:fadeInUp .5s ease-out; position:relative; }
@@ -1034,24 +1011,6 @@
 </div>
 </section>
 
-<!-- BETA DOWNLOAD CALLOUT -->
-<section class="beta-callout animate-on-scroll" id="beta">
-<div class="beta-callout-box">
-<div class="beta-callout-left">
-<span class="beta-tag">АКТУАЛЬНА БЕТА</span>
-<h3 class="beta-title"><span style="color:var(--g-blue)">G</span><span style="color:var(--n-yellow)">9</span> Launcher: BETA <span class="ver-clear">0.5</span></h3>
-<p class="beta-desc">Нове покоління лаунчера на PyQt6. Збірка експериментальна й може працювати нестабільно — перед завантаженням уважно ознайомся з ризиками.</p>
-<span class="version-badge" style="margin-top:.8rem;">
-<span class="version-dot"></span>
-<span class="version-num">Beta 0.5 · PyQt6</span>
-</span>
-</div>
-<a class="beta-dl-btn" href="#" onclick="openBetaModal();return false;">
-<svg class="icon" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24" width="18"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>
-<span>Завантажити BETA</span>
-</a>
-</div>
-</section>
 <!-- FEATURES -->
 <section class="animate-on-scroll" id="features">
 <h2 class="section-title">Чому саме ми?</h2>
@@ -1847,7 +1806,7 @@
     // 2. Universal ripple (material state layer) on buttons, tabs, cards & rows
     (function () {
         const RIPPLE_SELECTOR = [
-            '.dl-btn', '.beta-dl-btn', '.coffee-btn', '.sup-link', '.modal-dl-btn.enabled',
+            '.dl-btn', '.coffee-btn', '.sup-link', '.modal-dl-btn.enabled',
             '.addon-dl-btn:not(.soon-btn)', '.tg-btn', '.os-row', '.sup-tab:not(:disabled)',
             '.addons-tab', '.modal-close', '.lightbox-close', '.os-back-btn', '.addons-back-btn',
             '.copy-card-btn', '.tutorial-header', '.tutorials-toggle', '.burger', 'nav a',
@@ -1876,7 +1835,7 @@
 
     // 3. Cursor-tracked spotlight glow on elevated surfaces
     (function () {
-        const GLOW_SELECTOR = '.glass-card, .addon-card, .news-card, .beta-callout-box, .sup-form-box';
+        const GLOW_SELECTOR = '.glass-card, .addon-card, .news-card, .sup-form-box';
         document.querySelectorAll(GLOW_SELECTOR).forEach(el => el.classList.add('glow-surface'));
         document.addEventListener('pointermove', (e) => {
             const el = e.target.closest(GLOW_SELECTOR);
