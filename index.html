@@ -324,6 +324,7 @@
         .shot:nth-child(1) { grid-column:span 4; grid-row:span 4; }
         .shot:nth-child(2), .shot:nth-child(3) { grid-column:span 2; grid-row:span 2; }
         .shot:nth-child(n+4) { grid-column:span 2; grid-row:span 2; }
+        .shot:nth-child(7), .shot:nth-child(8) { grid-column:span 3; grid-row:span 3; }
         .shot { position:relative; margin:0; min-width:0; perspective:1000px; }
         .shot-frame {
             position:relative; width:100%; height:100%; overflow:hidden; cursor:pointer;
@@ -374,7 +375,7 @@
         @media (max-width:900px) and (min-width:601px) {
             .shots { grid-template-columns:repeat(2,1fr); grid-auto-rows:auto; }
             .shot:nth-child(n) { grid-column:span 1; grid-row:auto; }
-            .shot:nth-child(1), .shot:nth-child(6) { grid-column:span 2; }
+            .shot:nth-child(1), .shot:nth-child(8) { grid-column:span 2; }
             .shot-frame { aspect-ratio:16/10; height:auto; }
         }
 
@@ -403,20 +404,77 @@
         }
 
 
+        /* G9 VISUALS */
+        .vis-lead { color:var(--text-muted); font-size:1rem; line-height:1.75; text-align:center; max-width:820px; margin:0 auto; }
+        .vis-lead strong { color:var(--text); }
+        .vis-keys { text-align:center; margin-top:1rem; font-size:.84rem; color:var(--text-dim); }
+        .vis-keys kbd { font-family:'JetBrains Mono','Courier New',monospace; font-size:.78rem; color:var(--primary-light); background:var(--surface); border:1px solid var(--border-strong); border-radius:6px; padding:1px 7px; }
+        .vis-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:.9rem; margin:1.8rem 0 1.4rem; }
+        .vis-item { background:rgba(255,255,255,.03); border:1px solid var(--border); border-radius:12px; padding:1rem 1.15rem; transition:border-color .25s var(--ease-standard), transform .25s var(--ease-standard), background .25s var(--ease-standard); }
+        .vis-item:hover { border-color:var(--border-strong); background:var(--surface-hover); transform:translateY(-2px); }
+        .vis-item h3 { font-family:'Outfit',sans-serif; font-size:.98rem; font-weight:800; color:var(--primary-dark); margin-bottom:.35rem; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+        .vis-item p { font-size:.86rem; color:var(--text-muted); line-height:1.6; }
+        .vis-note { background:rgba(79,168,232,.08); border:1px solid rgba(79,168,232,.35); border-radius:12px; padding:.95rem 1.15rem; font-size:.86rem; color:var(--text-muted); line-height:1.65; }
+        .vis-note b { color:var(--g-blue); }
+        .vis-item .beta-tag { font-size:.62rem; padding:1px 7px; margin:0; }
+
         /* TUTORIALS */
+        #tutorials { padding-top:1.5rem; padding-bottom:1.5rem; }
         .tutorials-toggle {
-            display:flex; align-items:center; justify-content:center; gap:10px; cursor:pointer; user-select:none; -webkit-user-select:none;
-            width:fit-content; max-width:100%; margin:0 auto 2.5rem; padding:.5rem .7rem .5rem 1.25rem;
-            border:1.5px solid var(--border-strong); border-radius:999px; background:rgba(126,217,87,.04);
-            box-shadow:var(--elevation-1); position:relative;
-            transition:background .25s var(--ease-standard), border-color .25s var(--ease-standard), box-shadow .25s var(--ease-standard), transform .15s var(--ease-standard);
+            display:flex; align-items:center; gap:18px; cursor:pointer; user-select:none; -webkit-user-select:none;
+            width:100%; max-width:780px; margin:0 auto; padding:1.15rem 1.4rem 1.15rem 1.15rem;
+            border:1.5px solid var(--border-strong); border-radius:20px; position:relative; overflow:hidden; isolation:isolate;
+            background:
+                linear-gradient(120deg, rgba(126,217,87,.13), rgba(79,168,232,.07) 55%, rgba(240,185,11,.08)),
+                var(--bg-soft);
+            box-shadow:var(--elevation-2);
+            transition:border-color .25s var(--ease-standard), box-shadow .3s var(--ease-standard), transform .2s var(--ease-standard), margin-bottom .3s var(--ease-standard);
         }
-        @media (hover:hover) and (pointer:fine) { .tutorials-toggle:hover { background:rgba(126,217,87,.09); box-shadow:var(--elevation-2); } }
-        .tutorials-toggle:active { background:rgba(126,217,87,.14); transform:scale(.975); }
-        #tutorials.open .tutorials-toggle { border-color:var(--primary-light); background:rgba(126,217,87,.08); box-shadow:var(--elevation-glow); }
-        .tutorials-toggle .section-title { margin-bottom:0; font-size:1.3rem; line-height:1.3; }
-        .tutorials-toggle-arrow { transition:transform .35s var(--ease-emphasized), background .25s; flex-shrink:0; color:var(--text-dim); width:30px; height:30px; padding:4px; border-radius:50%; background:rgba(126,217,87,.14); }
-        #tutorials.open .tutorials-toggle-arrow { transform:rotate(180deg); color:var(--primary-light); background:rgba(126,217,87,.22); }
+        /* світловий «пробіг» по кнопці */
+        .tutorials-toggle::before {
+            content:''; position:absolute; inset:0; z-index:-1; pointer-events:none;
+            background:linear-gradient(100deg, transparent 30%, rgba(126,217,87,.16) 50%, transparent 70%);
+            background-size:240% 100%; background-position:-120% 0; animation:ttSheen 5s ease-in-out infinite;
+        }
+        @keyframes ttSheen { 0%,55% { background-position:-120% 0; } 100% { background-position:220% 0; } }
+        @keyframes ttBob { 0%,100% { transform:translateY(0); } 50% { transform:translateY(3px); } }
+        @media (hover:hover) and (pointer:fine) {
+            .tutorials-toggle:hover { border-color:var(--primary-light); box-shadow:var(--elevation-glow); transform:translateY(-3px); }
+            .tutorials-toggle:hover .tt-icon { transform:rotate(-6deg) scale(1.06); }
+        }
+        .tutorials-toggle:active { transform:scale(.985); transition-duration:.12s; }
+        .tutorials-toggle:focus-visible { outline:2px solid var(--primary-light); outline-offset:3px; }
+        #tutorials.open .tutorials-toggle { border-color:var(--primary-light); box-shadow:var(--elevation-glow); margin-bottom:1.8rem; }
+
+        .tt-icon {
+            flex-shrink:0; width:56px; height:56px; display:grid; place-items:center; color:#0c1712;
+            background:linear-gradient(160deg, var(--primary-light), var(--primary));
+            box-shadow:0 6px 18px rgba(76,175,80,.4);
+            clip-path:polygon(var(--notch) 0, 100% 0, 100% calc(100% - var(--notch)), calc(100% - var(--notch)) 100%, 0 100%, 0 var(--notch));
+            transition:transform .3s var(--ease-bounce);
+        }
+        .tt-text { flex:1; min-width:0; text-align:left; }
+        .tutorials-toggle .section-title { margin:0; text-align:left; font-size:1.6rem; line-height:1.2; color:var(--text); }
+        .tt-sub { display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; margin-top:.4rem; font-size:.88rem; color:var(--text-muted); line-height:1.4; }
+        .tt-count { font-family:'JetBrains Mono','Courier New',monospace; font-size:.74rem; font-weight:700; letter-spacing:.3px;
+            background:var(--n-yellow); color:#402d00; padding:2px 9px; border-radius:6px; white-space:nowrap; }
+        .tt-count:empty { display:none; }
+        .tt-action { flex-shrink:0; display:flex; align-items:center; gap:10px; font-weight:700; font-size:.86rem; color:var(--primary-dark); }
+        .tt-label-close { display:none; }
+        #tutorials.open .tt-label-open { display:none; }
+        #tutorials.open .tt-label-close { display:inline; }
+        .tutorials-toggle-arrow { transition:transform .35s var(--ease-emphasized), background .25s; flex-shrink:0; color:var(--primary-dark); width:38px; height:38px; padding:7px; border-radius:50%; background:rgba(126,217,87,.18); border:1px solid var(--border-strong); }
+        #tutorials:not(.open) .tutorials-toggle-arrow { animation:ttBob 1.8s ease-in-out infinite; }
+        #tutorials.open .tutorials-toggle-arrow { transform:rotate(180deg); color:var(--primary-light); background:rgba(126,217,87,.28); }
+        @media (max-width:600px) {
+            .tutorials-toggle { gap:12px; padding:.95rem .9rem .95rem .9rem; border-radius:16px; }
+            .tt-icon { width:46px; height:46px; }
+            .tt-icon svg { width:24px; height:24px; }
+            .tutorials-toggle .section-title { font-size:1.2rem; }
+            .tt-sub { font-size:.78rem; }
+            .tt-label { display:none; }
+            .tutorials-toggle-arrow { width:34px; height:34px; padding:6px; }
+        }
         .tutorial-list-wrap { max-height:0; overflow:hidden; transition:max-height .3s ease; }
         #tutorials.open .tutorial-list-wrap { max-height:12000px; }
         .tutorial-list { display:flex; flex-direction:column; gap:.9rem; }
@@ -969,6 +1027,7 @@
 <nav id="mainNav">
 <ul>
 <li><a href="#features" onclick="goToSection(event,'features')">Можливості</a></li>
+<li><a href="#visuals" onclick="goToSection(event,'visuals')">G9 Visuals</a></li>
 <li><a href="#tutorials" onclick="goToSection(event,'tutorials')">Гайди</a></li>
 <li><a href="#support" onclick="goToSection(event,'support')">Підтримка</a></li>
 <li><a href="#" onclick="showNews();closeNav();return false;">Новини</a></li>
@@ -1002,7 +1061,7 @@
 </div>
 <div class="version-badge">
 <span class="version-dot"></span>
-            Підтримка версії Minecraft: <span class="version-num">26.3</span>
+            Підтримка версії Minecraft: <span class="version-num">26.4</span>
 </div>
 </div>
 <div class="hero-visual">
@@ -1058,11 +1117,37 @@
 </div>
 </div>
 </section>
+<!-- G9 VISUALS -->
+<section class="animate-on-scroll" id="visuals">
+<h2 class="section-title"><span style="color:var(--g-blue)">G</span><span style="color:var(--n-yellow)">9</span> Visuals</h2>
+<div class="glass-card">
+<p class="vis-lead"><strong><span style="color:var(--g-blue)">G</span><span style="color:var(--n-yellow)">9</span> Visuals</strong> — це візуальні функції поверх гри, які вбудовані прямо в <strong>G9 Launcher</strong>. Вмикаєш потрібне, і на екрані Minecraft з'являються клавіші, лічильник CPS, FPS, годинник та інші плашки. Налаштовується все в розділі «Оверлей → G9 Visuals» або на вкладці G9 Visuals в оверлеї, який відкривається гарячою клавішею.</p>
+<p class="vis-keys">За замовчуванням оверлей відкривається на <kbd>Alt</kbd> + <kbd>V</kbd>, а показ і сховання всього HUD можна призначити на окрему клавішу.</p>
+<div class="vis-grid">
+<div class="vis-item"><h3>Клавіші на екрані</h3><p>Показує натискання W, A, S, D, а також ЛКМ і ПКМ. Можна обрати куток екрана та розмір.</p></div>
+<div class="vis-item"><h3>Лічильник CPS</h3><p>Кліків за секунду окремо для лівої та правої кнопки миші.</p></div>
+<div class="vis-item"><h3>Годинник і час сесії</h3><p>Поточний час та скільки ви вже граєте в цій сесії.</p></div>
+<div class="vis-item"><h3>Монітор ресурсів</h3><p>Використання ОЗП і процесора грою та ПК, а на ноутбуках ще й заряд батареї.</p></div>
+<div class="vis-item"><h3>FPS та пінг</h3><p>Частота кадрів (мінімальна та 1% low) і пінг до сервера. FPS вимірюється через PresentMon від Intel, який лаунчер завантажує лише за вашою згодою.</p></div>
+<div class="vis-item"><h3>Нагадування про перерву</h3><p>Таймер від 10 до 180 хвилин (за замовчуванням 45) із зворотним відліком на екрані.</p></div>
+<div class="vis-item"><h3>Закріплена нотатка</h3><p>Короткий текст до 80 символів, що висить поверх гри. Наприклад, «зібрати 64 заліза».</p></div>
+<div class="vis-item"><h3>Пошук фортеці <span class="beta-tag">BETA</span></h3><p>За двома кидками ока Краю показує, де портал: стрілку, відстань і Незер-координати. Дані беруться з F3+C, працює у Верхньому світі.</p></div>
+<div class="vis-item"><h3>Кольоровий фільтр</h3><p>Теплий, холодний, нічний, сепія або власний колір. Силу забарвлення можна регулювати.</p></div>
+<div class="vis-item"><h3>Віньєтка</h3><p>Затемнення країв екрана з регульованою силою.</p></div>
+</div>
+<div class="vis-note"><b>Важливо:</b> G9 Visuals — це прозоре накладання поверх вікна Minecraft, а не мод і не шейдер. Воно не втручається в гру й не змінює яскравість, поле зору чи відстань промальовки. Працює у віконному та безрамковому режимі (F11), а справжній повний екран накладання не перекриває. Лаунчер має лишатися запущеним (можна згорнутим). Накладання потрапляє у записи екрана.</div>
+</div>
+</section>
 <!-- TUTORIALS -->
 <section class="animate-on-scroll" id="tutorials">
 <div class="tutorials-toggle" role="button" tabindex="0" aria-expanded="false" onclick="toggleTutorialsSection()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleTutorialsSection();}">
+<span class="tt-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"></path><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"></path></svg></span>
+<span class="tt-text">
 <h2 class="section-title">Гайди та поради</h2>
-<svg class="tutorials-toggle-arrow icon" fill="none" height="24" stroke="var(--primary-dark)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+<span class="tt-sub"><span class="tt-count" id="ttCount"></span><span>Покрокові інструкції для лаунчера та Minecraft</span></span>
+</span>
+<span class="tt-action"><span class="tt-label"><span class="tt-label-open">Відкрити</span><span class="tt-label-close">Згорнути</span></span>
+<svg class="tutorials-toggle-arrow icon" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="24"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
 </div>
 <div class="tutorial-list-wrap">
 <div class="tut-filter" id="tutFilter" role="tablist" aria-label="Фільтр гайдів">
@@ -1283,7 +1368,7 @@
 <div class="shot-empty"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>Скріншот скоро з'явиться</span></div>
 <span class="shot-zoom" data-tip="На весь екран"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></span>
 </div>
-<figcaption class="shot-cap"><span>Головне меню</span><small>1 / 6</small></figcaption>
+<figcaption class="shot-cap"><span>Головне меню</span><small>1 / 8</small></figcaption>
 </figure>
 <figure class="shot">
 <div class="shot-frame" role="button" tabindex="0" aria-label="Налаштування G9 Launcher">
@@ -1291,7 +1376,7 @@
 <div class="shot-empty"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>Скріншот скоро з'явиться</span></div>
 <span class="shot-zoom" data-tip="На весь екран"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></span>
 </div>
-<figcaption class="shot-cap"><span>Налаштування</span><small>2 / 6</small></figcaption>
+<figcaption class="shot-cap"><span>Налаштування</span><small>2 / 8</small></figcaption>
 </figure>
 <figure class="shot">
 <div class="shot-frame" role="button" tabindex="0" aria-label="Вибір версій G9 Launcher">
@@ -1299,7 +1384,7 @@
 <div class="shot-empty"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>Скріншот скоро з'явиться</span></div>
 <span class="shot-zoom" data-tip="На весь екран"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></span>
 </div>
-<figcaption class="shot-cap"><span>Вибір версій</span><small>3 / 6</small></figcaption>
+<figcaption class="shot-cap"><span>Вибір версій</span><small>3 / 8</small></figcaption>
 </figure>
 <figure class="shot">
 <div class="shot-frame" role="button" tabindex="0" aria-label="Менеджер світів G9 Launcher">
@@ -1307,7 +1392,7 @@
 <div class="shot-empty"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>Скріншот скоро з'явиться</span></div>
 <span class="shot-zoom" data-tip="На весь екран"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></span>
 </div>
-<figcaption class="shot-cap"><span>Менеджер світів</span><small>4 / 6</small></figcaption>
+<figcaption class="shot-cap"><span>Менеджер світів</span><small>4 / 8</small></figcaption>
 </figure>
 <figure class="shot">
 <div class="shot-frame" role="button" tabindex="0" aria-label="G9 Mods G9 Launcher">
@@ -1315,7 +1400,7 @@
 <div class="shot-empty"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>Скріншот скоро з'явиться</span></div>
 <span class="shot-zoom" data-tip="На весь екран"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></span>
 </div>
-<figcaption class="shot-cap"><span>G9 Mods</span><small>5 / 6</small></figcaption>
+<figcaption class="shot-cap"><span>G9 Mods</span><small>5 / 8</small></figcaption>
 </figure>
 <figure class="shot">
 <div class="shot-frame" role="button" tabindex="0" aria-label="Досягнення G9 Launcher">
@@ -1323,10 +1408,26 @@
 <div class="shot-empty"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>Скріншот скоро з'явиться</span></div>
 <span class="shot-zoom" data-tip="На весь екран"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></span>
 </div>
-<figcaption class="shot-cap"><span>Досягнення</span><small>6 / 6</small></figcaption>
+<figcaption class="shot-cap"><span>Досягнення</span><small>6 / 8</small></figcaption>
+</figure>
+<figure class="shot">
+<div class="shot-frame" role="button" tabindex="0" aria-label="Логи G9 Launcher">
+<img alt="Логи G9 Launcher" src="logs.png" loading="lazy" onerror="this.closest('.shot').classList.add('empty')"/>
+<div class="shot-empty"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>Скріншот скоро з'явиться</span></div>
+<span class="shot-zoom" data-tip="На весь екран"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></span>
+</div>
+<figcaption class="shot-cap"><span>Логи</span><small>7 / 8</small></figcaption>
+</figure>
+<figure class="shot">
+<div class="shot-frame" role="button" tabindex="0" aria-label="G9 Visuals G9 Launcher">
+<img alt="G9 Visuals G9 Launcher" src="g9-visuals.png" loading="lazy" onerror="this.closest('.shot').classList.add('empty')"/>
+<div class="shot-empty"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>Скріншот скоро з'явиться</span></div>
+<span class="shot-zoom" data-tip="На весь екран"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></span>
+</div>
+<figcaption class="shot-cap"><span>G9 Visuals</span><small>8 / 8</small></figcaption>
 </figure>
 </div>
-<div class="shots-dots" id="shotsDots"><button type="button" aria-label="Скріншот 1" class="active"></button><button type="button" aria-label="Скріншот 2"></button><button type="button" aria-label="Скріншот 3"></button><button type="button" aria-label="Скріншот 4"></button><button type="button" aria-label="Скріншот 5"></button><button type="button" aria-label="Скріншот 6"></button></div>
+<div class="shots-dots" id="shotsDots"><button type="button" aria-label="Скріншот 1" class="active"></button><button type="button" aria-label="Скріншот 2"></button><button type="button" aria-label="Скріншот 3"></button><button type="button" aria-label="Скріншот 4"></button><button type="button" aria-label="Скріншот 5"></button><button type="button" aria-label="Скріншот 6"></button><button type="button" aria-label="Скріншот 7"></button><button type="button" aria-label="Скріншот 8"></button></div>
 <p class="shots-hint">Гортай вбік, щоб побачити більше</p>
 </div>
 </div>
@@ -1448,7 +1549,7 @@
 <div id="liveNews" style="display:contents"></div>
 <div class="news-card">
 <div class="news-card-top"><h3><span style="color:var(--g-blue)">G</span><span style="color:var(--n-yellow)">9</span> Launcher v1.11</h3><span class="news-date">04.10.2026</span></div>
-<span class="news-badge">Актуальна версія</span>
+<span class="news-badge">Реліз</span>
 <p>Нові снапшоти від 26.4 додано, нові функції та виправлення у збірках, оптимізація та виправлення багів з роботи з версіями, можливість змінювати колір ніків. REWORK G9 Mods.</p>
 </div>
 <div class="news-card">
@@ -1483,34 +1584,42 @@
 </div>
 <div class="news-card">
 <div class="news-card-top"><h3><span style="color:var(--g-blue)">G</span><span style="color:var(--n-yellow)">9</span> Launcher v1.10</h3><span class="news-date">22.09.2026</span></div>
+<span class="news-badge">Реліз</span>
 <p>1.10: Нова версія, нові можливості! "Оптимізація: сторінка «Оберіть версію» більше не перечитує диск і не перебудовує весь список версій на кожне натискання клавіші в пошуку — це й було головною причиною лагів при великій кількості встановлених версій/збірок. Виправлено помилкове позначення Forge/Fabric/NeoForge/Quilt як \"встановлено\" (і пов'язаний з цим збій запуску), коли насправді завантажена лише Vanilla тієї ж версії. Додано перемикач анімації логотипа на сплеш-екрані, виправлено обрізаний текст на деяких екранах/масштабуваннях, підтримку Minecraft 26.3 (Vanilla + всі лоадери), а Снапшоти й Пре-релізи тепер у списку категорій поруч з Alpha/Beta. </p>
 </div>
 <div class="news-card">
 <div class="news-card-top"><h3><span style="color:var(--g-blue)">G</span><span style="color:var(--n-yellow)">9</span> Launcher v1.9 FP 1</h3><span class="news-date">14.09.2026</span></div>
+<span class="news-badge">Реліз</span>
 <p>Fix Pack 1: виправлено запуск 26.2 Pre-Release 1 та 26.2 Pre-Release 2 (лаунчер видавав помилку «Version 26.3-pre2 was not found» через неправильний ID версії), додано анімований індикатор завантаження на сторінці «Характеристики пристрою» замість статичного напису.</p>
 </div>
 <div class="news-card">
 <div class="news-card-top"><h3><span style="color:var(--g-blue)">G</span><span style="color:var(--n-yellow)">9</span> Launcher v1.9</h3><span class="news-date">13.09.2026</span></div>
+<span class="news-badge">Реліз</span>
 <p>Додано швидке підключення до сервера, доопрацьовано налаштування — тепер потрібний пункт знайти значно простіше. З'явились нові досягнення, а також додані альфа та бета версії гри. Виправлено велику кількість багів (понад 20) — особливо у роботі зі скінами, Microsoft-акаунтом та перемиканням між версіями. Додана кастомізація сплеш-екранів та навіть вибір типу підключення.</p>
 </div>
 <div class="news-card">
 <div class="news-card-top"><h3><span style="color:var(--g-blue)">G</span><span style="color:var(--n-yellow)">9</span> Launcher v1.8</h3><span class="news-date">31.08.2026</span></div>
+<span class="news-badge">Реліз</span>
 <p>Додано майстер першого запуску: вибір папки встановлення, ліцензійна угода та коротка симуляція встановлення при першому старті лаунчера. Тепер лаунчер можна видалити стандартним способом через Параметри Windows / Панель керування («Програми і компоненти»), а також кнопкою «Видалити лаунчер» у Налаштуваннях — з підтвердженням перед видаленням. Прямо у лаунчері вибирай скіни! Нове меню вибору версії, досягнення та багато пригод чекають на вас!</p>
 </div>
 <div class="news-card">
 <div class="news-card-top"><h3><span style="color:var(--g-blue)">G</span><span style="color:var(--n-yellow)">9</span> Launcher v1.7</h3><span class="news-date">25.08.2026</span></div>
+<span class="news-badge">Реліз</span>
 <p>Найбільше оновлення лаунчера! Додано G9 Mods — вбудований пошук і завантаження модів прямо з Modrinth та CurseForge. З'явився Менеджер світів: перегляд усіх світів, копіювання сіда, окреме скидання Незеру/Енду та бекап світу в ZIP. Новий переглядач скриншотів на весь екран з поширенням знімків. Додано вхід через ліцензійний Microsoft-акаунт. Тепер лаунчер веде статистику ігрового часу по збірках та серверах. З'явились AI Power Manager (еко-режим на батареї) та AI Memory Manager (очищення сміття лаунчера). Можна перетягуванням змінювати порядок кнопок бокової панелі та ділитися збірками через спеціальні коди. Discord-статус тепер показує лоадер і назву збірки. Автооновлення переведено на новий сервер.</p>
 </div>
 <div class="news-card">
 <div class="news-card-top"><h3><span style="color:var(--g-blue)">G</span><span style="color:var(--n-yellow)">9</span> Launcher v1.6</h3><span class="news-date">02.08.2026</span></div>
+<span class="news-badge">Реліз</span>
 <p>Велике оновлення! Правий клік на версію у списку тепер відкриває контекстне меню з пунктом «Видалити вибрану версію» (виправлено згортання вікна при цьому). Кнопка «Грати» тепер сама показує «Завантажити», якщо версія ще не встановлена — і питає, чи одразу запустити гру після завантаження. Додано вибір стилю кнопок вікна (Windows / macOS). Тепер можна перенести всю папку зберігання гри (версії, збірки, моди, скіни) в інше місце, наприклад на інший диск. Прибрано список встановлених Java — залишився лише ручний вибір шляху. Заокруглені кути головного вікна. Також додано новий снапшот 5 від версії 26.3!</p>
 </div>
 <div class="news-card">
 <div class="news-card-top"><h3><span style="color:var(--g-blue)">G</span><span style="color:var(--n-yellow)">9</span> Launcher v1.5 FP 2</h3><span class="news-date">11.07.2026</span></div>
+<span class="news-badge">Реліз</span>
 <p>Fix Pack 2: виправлено кнопку перевірки оновлень (тепер реагує миттєво, навіть якщо в фоні йде авто-перевірка при старті лаунчера), система оновлень тепер працює навіть якщо до релізу не прикріплений файл (відкриває сторінку GitHub), покращений пошук встановлених Java через реєстр Windows та прямі шляхи, знятий авто-скан Java при старті (більше не показує консоль на 3-4 сек), додано 26.3 Snapshot 4.</p>
 </div>
 <div class="news-card">
 <div class="news-card-top"><h3><span style="color:var(--g-blue)">G</span><span style="color:var(--n-yellow)">9</span> Launcher v1.5 FP 1</h3><span class="news-date">26.06.2026</span></div>
+<span class="news-badge">Реліз</span>
 <p>Fix Pack 1: виправлено консольне вікно при запуску гри, виправлено збереження даних гри (ізоляція тепер по версії MC без лоадера), список встановлених Java — пошук через реєстр Windows, виправлено кнопку перевірки оновлень на сторінці «Про програму», додано зміну розміру за всіма кутами вікна, новий снапшот 26.3 Snapshot 3.</p>
 </div>
 
@@ -1520,14 +1629,17 @@
 </div>
 <div class="news-card">
 <div class="news-card-top"><h3><span style="color:var(--g-blue)">G</span><span style="color:var(--n-yellow)">9</span> Launcher v1.5</h3><span class="news-date">15.06.2026</span></div>
+<span class="news-badge">Реліз</span>
 <p><span style="color:var(--g-blue)">G</span><span style="color:var(--n-yellow)">9</span> Launcher 1.5: автозапуск Windows, автоперевірка оновлень через GitHub, встановлення оновлень з лаунчера, фікс іконки на панелі задач, новий стиль Round UI, матеріал-дизайн у характеристиках, виправлення кнопки сайту, можливість створювати свої збірки, ізоляція версій, можливість скинути налаштування окремо для лаунчеру та для гри або усе разом, пошук встановлених версій джава, зміна вигляду при кліку на новини.</p>
 </div>
 <div class="news-card">
 <div class="news-card-top"><h3><span style="color:var(--g-blue)">G</span><span style="color:var(--n-yellow)">9</span> Launcher v1.4 FP 1</h3><span class="news-date">13.06.2026</span></div>
+<span class="news-badge">Реліз</span>
 <p><span style="color:var(--g-blue)">G</span><span style="color:var(--n-yellow)">9</span> Launcher отримав виправлення у версії 1.4 FP 1 (Fix Pack 1): виправлено критичний баг запуску лаунчера (DISPLAY_MAP not defined), оновлено список снапшотів 26.2 — тепер доступні всі 8 знімків та 6 Pre-Release версій Chaos Cubed, виправлено запуск стабільних версій 26.1 та 26.1.2.</p>
 </div>
 <div class="news-card">
 <div class="news-card-top"><h3><span style="color:var(--g-blue)">G</span><span style="color:var(--n-yellow)">9</span> Launcher v1.4</h3><span class="news-date">25.05.2026</span></div>
+<span class="news-badge">Реліз</span>
 <p><span style="color:var(--g-blue)">G</span><span style="color:var(--n-yellow)">9</span> Launcher отримав нові функції: Зміна стилю на MetroUI, зміна порядку кнопок на лівій боковій панелі, більше варіантів зміни шрифту, можливість показувати активність у Discord, покращення стилю та виправлення багів.</p>
 </div>
 </div>
@@ -1633,6 +1745,12 @@
         const empty = document.getElementById('tutEmpty');
         if (empty) empty.hidden = shown !== 0;
     }
+    (function () {
+        const n = document.querySelectorAll('#tutorialList .tutorial-item').length, c = document.getElementById('ttCount');
+        if (!c || !n) return;
+        const m10 = n % 10, m100 = n % 100;
+        c.textContent = n + ' ' + (m100 >= 11 && m100 <= 14 ? 'гайдів' : m10 === 1 ? 'гайд' : (m10 >= 2 && m10 <= 4) ? 'гайди' : 'гайдів');
+    })();
     function toggleTutorialsSection() {
         const t = document.getElementById('tutorials');
         t.classList.toggle('open');
@@ -2167,7 +2285,17 @@
                 var card = document.createElement('div');
                 card.className = 'news-card glow-surface';
                 var top = document.createElement('div'); top.className = 'news-card-top';
-                var h = document.createElement('h3'); h.textContent = String(n.title);
+                var h = document.createElement('h3');
+                var t = document.createElement('span');
+                String(n.title).split('G9').forEach(function (part, i) {
+                    if (i) ['G:--g-blue', '9:--n-yellow'].forEach(function (c) {
+                        var x = c.split(':'), s = document.createElement('span');
+                        s.textContent = x[0]; s.style.color = 'var(' + x[1] + ')';
+                        t.appendChild(s);
+                    });
+                    t.append(part);
+                });
+                h.appendChild(t);
                 var d = document.createElement('span'); d.className = 'news-date'; d.textContent = n.date || '';
                 top.append(h, d);
                 card.appendChild(top);
